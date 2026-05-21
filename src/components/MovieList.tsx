@@ -3,7 +3,7 @@ import { API_URL, IMAGE_PATH } from "../constants";
 import type { IMovie } from "../types/movie";
 import { Star } from "lucide-react";
 
-const MovieList = () => {
+const MovieList = ({ searchTerm }: { searchTerm: string }) => {
   const [movies, setMovies] = useState<IMovie[]>([]);
 
   const fetchMovies = async (query = "") => {
@@ -28,8 +28,14 @@ const MovieList = () => {
   };
 
   useEffect(() => {
-    fetchMovies();
-  }, []);
+    const timer = setTimeout(() => {
+      fetchMovies(searchTerm);
+    }, searchTerm ? 500 : 0);
+
+    return () => {
+      clearInterval(timer);
+    };
+  }, [searchTerm]);
 
   if (movies.length === 0) {
     return (
@@ -39,8 +45,8 @@ const MovieList = () => {
           No movies found
         </h2>
         <p className="mt-1 text-sm text-waterloo">
-          No result for
-          <span className="text-buttercup">searchTerm</span>. Try a different
+          No result for 
+          <span className="text-buttercup"> {searchTerm} </span>. Try a different
           search.
         </p>
       </div>
@@ -53,7 +59,7 @@ const MovieList = () => {
         <p className="text-sm text-waterloo">{movies.length} movies</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {movies.map((movie) => (
           <div
             key={movie.id}
@@ -70,12 +76,18 @@ const MovieList = () => {
               />
             </div>
             <div className="p-4">
-                <div className="flex gap-2 mb-2">
-                    <Star className="h-3.5 w-3.5 text-buttercup fill-buttercup" />
-                    <span className="text-buttercup text-xs font-semibold">{movie.vote_average.toFixed(1)}</span>
-                </div>
-                <h3 className="text-sm font-semibold leading-tight line-clamp-1 text-concrete">{movie.title}</h3>
-                <span className="mt-0.5 text-xs text-waterloo">{movie.release_date}</span>
+              <div className="flex gap-2 mb-2">
+                <Star className="h-3.5 w-3.5 text-buttercup fill-buttercup" />
+                <span className="text-buttercup text-xs font-semibold">
+                  {movie.vote_average.toFixed(1)}
+                </span>
+              </div>
+              <h3 className="text-sm font-semibold leading-tight line-clamp-1 text-concrete">
+                {movie.title}
+              </h3>
+              <span className="mt-0.5 text-xs text-waterloo">
+                {movie.release_date}
+              </span>
             </div>
           </div>
         ))}

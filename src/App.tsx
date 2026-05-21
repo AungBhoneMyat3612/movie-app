@@ -1,13 +1,15 @@
+import { useState } from "react";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import MovieList from "./components/MovieList";
 
 function App() {
+  const [searchTerm, setSearchTerm] = useState("");
   return (
     <div>
-      <Header />
+      <Header searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       <HeroSection />
-      <MovieList />
+      <MovieList searchTerm={searchTerm} />
     </div>
   );
 }
